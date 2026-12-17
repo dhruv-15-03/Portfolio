@@ -53,37 +53,76 @@ const RESUME_PDF = RESUME_PDF_GENERAL;
 
 const EXPERIENCE = [
   {
+    id: "maq-software-engineer-1",
+    company: "MAQ Software",
+    role: "Software Engineer I",
+    location: "On-site · India",
+    period: "Jun 2026 – Present",
+    promotion: "Promoted from Associate Software Engineer",
+    stack: [
+      "Java 21",
+      "Spring Boot",
+      "REST APIs",
+      "SQL",
+      "Caching",
+      "Rate Limiting",
+      "JUnit",
+      "Mockito",
+    ],
+    bullets: [
+      "Develop Java/Spring Boot services for an internal business platform handling approximately 1 million requests per day, with APIs processing 1–1,000 records per call and responding in under one second.",
+      "Reduced database load through caching, rate limiting, CDN delivery and SQL query optimization.",
+      "Wrote 293 unit and functional tests and collaborated directly with business stakeholders to define and deliver features.",
+    ],
+  },
+  {
+    id: "maq-associate-software-engineer",
     company: "MAQ Software",
     role: "Associate Software Engineer",
     location: "On-site · India",
-    period: "Nov 2025 – Present",
+    period: "Nov 2025 – Jun 2026",
     stack: [
       "Java",
       "Spring Boot",
       "C# / .NET",
       "React",
       "RAG",
-      "Multi-agent",
+      "Multi-agent Systems",
+      "Retrieval & Indexing",
+      "Agent Orchestration",
     ],
     bullets: [
-      "Developed Java/Spring Boot functionality for an internal business application with data processing and security requirements.",
-      "Collaborated directly with business stakeholders while developing internal application features.",
-      "Owned an internal RAG-based, multi-agent slide-deck application (C#/.NET + React), including retrieval and indexing, agent orchestration, template mapping, evaluation and deployment.",
+      "Contributed to Java/Spring Boot microservices for an internal business application, helping structure backend functionality.",
+      "Owned development of an internal RAG-based, multi-agent slide-deck application using C#/.NET and React, covering retrieval and indexing, agent orchestration, template mapping, evaluation and deployment.",
+      "Collaborated directly with business stakeholders on client-facing and business-facing application features.",
     ],
   },
   {
+    id: "recruitcrm-intern",
     company: "RecruitCRM",
     role: "Associate Software Engineer Intern",
     location: "Internship · Remote",
     period: "Aug 2025 – Oct 2025",
-    stack: ["Java", "Spring Boot", "JPA / Hibernate", "MySQL", "Spring Security", "JUnit / Mockito", "Vue.js"],
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Spring Data JPA",
+      "Hibernate",
+      "MySQL",
+      "Spring Security",
+      "JUnit",
+      "Mockito",
+      "Vue.js",
+      "TypeScript",
+    ],
     bullets: [
-      "Built Java/Spring Boot REST APIs using JPA/Hibernate and MySQL, with automated tests using JUnit and Mockito.",
-      "Implemented authentication and role-based access control with Spring Security; built responsive Vue.js / TypeScript interfaces.",
-      "Optimised SQL queries and API execution paths; collaborated through Git pull requests and code reviews.",
+      "Built 15–20 Java/Spring Boot REST API endpoints using Spring Data JPA, Hibernate and MySQL.",
+      "Implemented authentication and role-based access control using Spring Security, and developed responsive Vue.js / TypeScript interfaces.",
+      "Wrote JUnit and Mockito tests, optimized SQL queries and API execution paths, and participated in Git pull requests and code reviews.",
     ],
   },
   {
+    id: "ceeras-intern",
     company: "CEERAS",
     role: "Software Engineer Intern",
     location: "Internship · Remote",
@@ -91,14 +130,16 @@ const EXPERIENCE = [
     stack: [
       "Java",
       "Microservices",
+      "Asynchronous Processing",
+      "Redis",
       "Docker",
       "Kubernetes",
-      "Redis",
       "GitHub Actions",
     ],
     bullets: [
-      "Built a distributed bidding system with asynchronous processing and Redis caching.",
-      "Used Docker, Kubernetes and GitHub Actions for build and delivery.",
+      "Built features for a distributed bidding system using asynchronous processing and Redis caching.",
+      "Used Docker, Kubernetes and GitHub Actions for application delivery and CI/CD.",
+      "Collaborated within a 15-member engineering team during development and delivery.",
     ],
   },
 ];
@@ -299,12 +340,22 @@ const Pill = ({ icon: Icon, color, children }) => (
 const TimelineItem = ({ item, index }) => (
   <div className="timeline-item">
     <div className="timeline-dot" />
+
     <div className="timeline-card">
       <div className="timeline-period">{item.period}</div>
+
       <h3 className="timeline-role">
         {item.role}
         <span className="timeline-at"> · {item.company}</span>
       </h3>
+
+      {item.promotion && (
+        <div className="timeline-location">
+          <FaAward style={{ marginRight: "6px" }} />
+          {item.promotion}
+        </div>
+      )}
+
       <div className="timeline-location">{item.location}</div>
 
       <div className="timeline-stack">
@@ -318,7 +369,10 @@ const TimelineItem = ({ item, index }) => (
       <ul className="timeline-bullets">
         {item.bullets.map((b, i) => (
           <li key={i}>
-            <FaCheckCircle className="bullet-icon" aria-hidden="true" />
+            <FaCheckCircle
+              className="bullet-icon"
+              aria-hidden="true"
+            />
             <span>{b}</span>
           </li>
         ))}
@@ -368,9 +422,8 @@ function ResumeNew() {
               The full <span className="purple">story</span>, on one page.
             </h1>
             <p className="resume-sub">
-              Associate Software Engineer at MAQ Software (Nov 2025–present); 2 prior internships (RecruitCRM, CEERAS).
-              Eight PRs merged upstream, an extension listed in GitHub's Spec Kit community catalog,
-              a Spring Boot starter on JitPack, and a JVM language with an experimental EVM backend at v4.0.2.
+              Software Engineer I at MAQ Software (November 2025–present), having progressed from Associate Software Engineer in June 2026. Previously completed two software engineering internships at RecruitCRM and CEERAS.
+              Beyond professional experience, I have eight merged upstream contributions across open-source projects, a VS Code extension featured in GitHub's Spec Kit community catalog, and a Spring Boot Actuator starter published on JitPack. I also independently built DhrLang, a statically typed JVM language and compiler with an experimental EVM backend, currently at v4.0.2.
             </p>
 
             {/* Identity strip */}
@@ -452,12 +505,15 @@ function ResumeNew() {
             </div>
           </div>
 
-          <div className="timeline">
-            {EXPERIENCE.map((item, index) => (
-              <TimelineItem key={item.company} item={item} index={index} />
-            ))}
-          </div>
-        </Container>
+         <div className="timeline">
+          {EXPERIENCE.map((item, index) => (
+            <TimelineItem
+              key={item.id}
+              item={item}
+              index={index}
+            />
+          ))}
+        </div>
 
         {/* ===== MERGED UPSTREAM ===== */}
         <Container id="upstream" className="resume-block">
