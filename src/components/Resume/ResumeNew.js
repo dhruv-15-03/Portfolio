@@ -57,7 +57,7 @@ const EXPERIENCE = [
     company: "MAQ Software",
     role: "Software Engineer I",
     location: "On-site · India",
-    period: "Jun 2026 – Present",
+    period: "Jun 2026 - Present",
     promotion: "Promoted from Associate Software Engineer",
     stack: [
       "Java 21",
@@ -80,7 +80,7 @@ const EXPERIENCE = [
     company: "MAQ Software",
     role: "Associate Software Engineer",
     location: "On-site · India",
-    period: "Nov 2025 – Jun 2026",
+    period: "Nov 2025 - Jun 2026",
     stack: [
       "Java",
       "Spring Boot",
@@ -102,7 +102,7 @@ const EXPERIENCE = [
     company: "RecruitCRM",
     role: "Associate Software Engineer Intern",
     location: "Internship · Remote",
-    period: "Aug 2025 – Oct 2025",
+    period: "Aug 2025 - Oct 2025",
     stack: [
       "Java",
       "Spring Boot",
@@ -126,7 +126,7 @@ const EXPERIENCE = [
     company: "CEERAS",
     role: "Software Engineer Intern",
     location: "Internship · Remote",
-    period: "Feb 2025 – Jun 2025",
+    period: "Feb 2025 - Jun 2025",
     stack: [
       "Java",
       "Microservices",
@@ -506,14 +506,15 @@ function ResumeNew() {
           </div>
 
          <div className="timeline">
-          {EXPERIENCE.map((item, index) => (
-            <TimelineItem
-              key={item.id}
-              item={item}
-              index={index}
-            />
-          ))}
-        </div>
+           {EXPERIENCE.map((item, index) => (
+             <TimelineItem
+               key={item.id}
+               item={item}
+               index={index}
+             />
+           ))}
+         </div>
+        </Container>
 
         {/* ===== MERGED UPSTREAM ===== */}
         <Container id="upstream" className="resume-block">
